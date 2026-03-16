@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "网赚项目分享平台"
+version = "1.0.0"
+id = "artifacts/wangzhuan"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 24699
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/wangzhuan run dev"
+
+[services.env]
+PORT = "24699"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/wangzhuan", "run", "build"]
+publicDir = "artifacts/wangzhuan/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

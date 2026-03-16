@@ -1,0 +1,25 @@
+packages:
+  "framer-motion": "For premium page transitions and micro-interactions"
+  "date-fns": "For elegant date formatting"
+  "clsx": "For conditional class joining"
+  "tailwind-merge": "For merging tailwind classes safely"
+  "lucide-react": "For crisp iconography"
+
+images:
+  - path: "artifacts/wangzhuan/public/images/hero-bg.png"
+    description: "Premium abstract dark theme background with glowing vibrant cyan and purple gradient light leaks, technology and wealth concept"
+    aspect_ratio: "16:9"
+  - path: "artifacts/wangzhuan/public/images/logo-icon.png"
+    description: "Modern minimalist glowing 3D treasure or digital coin icon in vibrant cyan and purple on transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/wangzhuan/public/images/vip-badge.png"
+    description: "Luxurious 3D glowing gold SVIP crown badge on transparent background, premium metallic texture"
+    aspect_ratio: "1:1"
+  - path: "artifacts/wangzhuan/public/images/profile-bg.png"
+    description: "Deep elegant dark minimal workspace background with subtle glowing blue edge lighting"
+    aspect_ratio: "16:9"
+
+notes:
+  - Application defaults to a dark mode aesthetic fitting "Chinese internet underground/premium" style
+  - API requests rely on standard generated TanStack Query hooks from @workspace/api-client-react
+  - wouter is used for routing; Links are formatted without nested <a> tags

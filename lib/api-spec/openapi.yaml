@@ -1,22 +1,34 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: 网赚项目分享平台 API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: projects
+    description: Project operations
+  - name: articles
+    description: Article operations
+  - name: tutorials
+    description: Tutorial operations
+  - name: membership
+    description: Membership operations
+  - name: user
+    description: User operations
+  - name: links
+    description: Friend links operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +36,362 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "200":
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /projects:
+    get:
+      operationId: getProjects
+      tags: [projects]
+      summary: Get all projects
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [free, paid, all]
+          description: Filter by project type
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectsResponse"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get project by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Project details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /projects/{id}/share-link:
+    get:
+      operationId: getShareLink
+      tags: [projects]
+      summary: Get share link for a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Share link
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShareLinkResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /articles:
+    get:
+      operationId: getArticles
+      tags: [articles]
+      summary: Get all articles
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of articles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticlesResponse"
+
+  /articles/{id}:
+    get:
+      operationId: getArticle
+      tags: [articles]
+      summary: Get article by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Article details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /tutorials:
+    get:
+      operationId: getTutorials
+      tags: [tutorials]
+      summary: Get all tutorials
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: number
+        - name: limit
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: List of tutorials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TutorialsResponse"
+
+  /tutorials/{id}:
+    get:
+      operationId: getTutorial
+      tags: [tutorials]
+      summary: Get tutorial by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Tutorial details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tutorial"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /membership/plans:
+    get:
+      operationId: getMembershipPlans
+      tags: [membership]
+      summary: Get membership plans
+      responses:
+        "200":
+          description: List of plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MembershipPlan"
+
+  /membership/purchase:
+    post:
+      operationId: purchaseMembership
+      tags: [membership]
+      summary: Purchase membership
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PurchaseMembershipRequest"
+      responses:
+        "200":
+          description: Purchase successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /user/profile:
+    get:
+      operationId: getUserProfile
+      tags: [user]
+      summary: Get user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: updateUserProfile
+      tags: [user]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /friend-links:
+    get:
+      operationId: getFriendLinks
+      tags: [links]
+      summary: Get friend links
+      responses:
+        "200":
+          description: List of friend links
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FriendLink"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +402,376 @@ components:
       required:
         - status
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        success:
+          type: boolean
+      required:
+        - message
+        - success
+
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        inviteCode:
+          type: string
+      required:
+        - username
+        - email
+        - password
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        message:
+          type: string
+      required:
+        - user
+        - message
+
+    User:
+      type: object
+      properties:
+        id:
+          type: number
+        username:
+          type: string
+        email:
+          type: string
+        membershipType:
+          type: string
+          enum: [free, vip, svip]
+        membershipExpiry:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+        inviteCode:
+          type: string
+      required:
+        - id
+        - username
+        - email
+        - membershipType
+        - createdAt
+        - inviteCode
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: number
+        username:
+          type: string
+        email:
+          type: string
+        membershipType:
+          type: string
+          enum: [free, vip, svip]
+        membershipExpiry:
+          type: string
+          nullable: true
+        inviteCode:
+          type: string
+        inviteCount:
+          type: number
+        createdAt:
+          type: string
+      required:
+        - id
+        - username
+        - email
+        - membershipType
+        - inviteCode
+        - inviteCount
+        - createdAt
+
+    UpdateProfileRequest:
+      type: object
+      properties:
+        username:
+          type: string
+
+    Project:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        description:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        type:
+          type: string
+          enum: [free, paid]
+        thumbnailUrl:
+          type: string
+          nullable: true
+        viewCount:
+          type: number
+        incomeRange:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        isLocked:
+          type: boolean
+      required:
+        - id
+        - title
+        - description
+        - content
+        - category
+        - type
+        - viewCount
+        - incomeRange
+        - difficulty
+        - tags
+        - createdAt
+        - isLocked
+
+    ProjectsResponse:
+      type: object
+      properties:
+        projects:
+          type: array
+          items:
+            $ref: "#/components/schemas/Project"
+        total:
+          type: number
+        page:
+          type: number
+        totalPages:
+          type: number
+      required:
+        - projects
+        - total
+        - page
+        - totalPages
+
+    ShareLinkResponse:
+      type: object
+      properties:
+        shareLink:
+          type: string
+        projectTitle:
+          type: string
+      required:
+        - shareLink
+        - projectTitle
+
+    Article:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+        author:
+          type: string
+        viewCount:
+          type: number
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+      required:
+        - id
+        - title
+        - summary
+        - content
+        - author
+        - viewCount
+        - tags
+        - createdAt
+
+    ArticlesResponse:
+      type: object
+      properties:
+        articles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Article"
+        total:
+          type: number
+        page:
+          type: number
+        totalPages:
+          type: number
+      required:
+        - articles
+        - total
+        - page
+        - totalPages
+
+    Tutorial:
+      type: object
+      properties:
+        id:
+          type: number
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+        difficulty:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        duration:
+          type: string
+        viewCount:
+          type: number
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        thumbnailUrl:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [free, paid]
+        isLocked:
+          type: boolean
+      required:
+        - id
+        - title
+        - summary
+        - content
+        - difficulty
+        - duration
+        - viewCount
+        - tags
+        - createdAt
+        - type
+        - isLocked
+
+    TutorialsResponse:
+      type: object
+      properties:
+        tutorials:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tutorial"
+        total:
+          type: number
+        page:
+          type: number
+        totalPages:
+          type: number
+      required:
+        - tutorials
+        - total
+        - page
+        - totalPages
+
+    MembershipPlan:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+        duration:
+          type: number
+        features:
+          type: array
+          items:
+            type: string
+        type:
+          type: string
+          enum: [vip, svip]
+      required:
+        - id
+        - name
+        - price
+        - duration
+        - features
+        - type
+
+    PurchaseMembershipRequest:
+      type: object
+      properties:
+        planId:
+          type: string
+        paymentMethod:
+          type: string
+      required:
+        - planId
+        - paymentMethod
+
+    FriendLink:
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+        url:
+          type: string
+        description:
+          type: string
+          nullable: true
+        logoUrl:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+        - url
