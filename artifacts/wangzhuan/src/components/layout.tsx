@@ -44,7 +44,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="fixed bottom-[-50%] right-[-10%] w-[70%] h-[70%] rounded-full bg-secondary/10 blur-[120px] pointer-events-none z-0" />
 
       {/* Navigation */}
-      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40">
+      <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
@@ -174,7 +174,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 relative z-10">
+      <main className="flex-1 relative z-10 pt-20">
         {children}
       </main>
 
